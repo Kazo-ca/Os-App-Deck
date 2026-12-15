@@ -4,7 +4,7 @@
 
 Kazo Deck is under the MIT license ([LICENSE](LICENSE)). Its C# code, its iframe page
 (`src/Kazo.Deck/wwwroot/host/index.html`, `deck-page.css`, `slide-show.js`) and its icon
-(`src/Kazo.Deck/wwwroot/icons/app.svg`, `store/icon.png`) are this repository's own work. The
+(`src/Kazo.Deck/wwwroot/icons/app.svg`, `store/icon.png`, document icons `src/Kazo.Deck/wwwroot/icons/files/`) are this repository's own work. The
 iframe proxy it uses (`craft-proxy.js`) belongs to Kazo OS (`Kazo.Os.AppSdk.Craft`, MIT).
 
 It bundles one third-party work, **DeckCraft**, which brings its own third-party material and the
