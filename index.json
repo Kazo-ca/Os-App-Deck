@@ -2,6 +2,11 @@
   "appId": "ca.kazo.deck",
   "versions": [
     {
+      "version": "0.2.3",
+      "path": "0.2.3/ca.kazo.deck-0.2.3.kazoapp",
+      "sha256": "a8aac789ad27b68e4461880d0fa36fffc6b06fcc78cc15a108653eb4847b0c47"
+    },
+    {
       "version": "0.2.1",
       "path": "0.2.1/ca.kazo.deck-0.2.1.kazoapp",
       "sha256": "c96e3f6f0a4a8fd771ff503e69225ef21e2ffcf58a347c844a9b7824970d9966"
