@@ -49,7 +49,7 @@ public sealed class DeckApp : AppDefinition
 
     /// <inheritdoc />
     /// <remarks>The tag that publishes to the Kazo OS Store must be v + this version.</remarks>
-    public override string Version => "0.2.3";
+    public override string Version => "0.2.4";
 
     /// <inheritdoc />
     /// <remarks>
@@ -98,10 +98,12 @@ public sealed class DeckApp : AppDefinition
     /// <remarks>
     /// Sizes are the outer size of the OS window (title bar included): 1280 × 820 by default, where
     /// DeckCraft's ribbon is readable (doc/en/plan.md, "Reading DeckCraft"); at least DeckCraft's
-    /// minimum content (800 × 520, decision 1) plus the frame. <see cref="WindowOptions.CanChangeScreen"/> is
-    /// <see langword="false"/>: moving the window to another screen moves its element into another
-    /// document, which reloads DeckCraft's iframe and loses the open presentations (Kazo OS ADR 0263,
-    /// issue #2).
+    /// minimum content (800 × 520, decision 1) plus the frame.
+    /// The window restarts to change screen (<see cref="WindowOptions.ScreenChange"/> is
+    /// <see cref="WindowScreenChange.Restart"/>, Kazo OS ADR 0295): another screen, or the computer's
+    /// desktop (ADR 0294), is another browser document, where DeckCraft's iframe would reload. Kazo OS
+    /// warns that unsaved work is lost, closes the app and starts it again there with its last
+    /// opened file. Needs Kazo OS 3.8.0.
     /// </remarks>
     public override WindowOptions? Window => new()
     {
@@ -109,7 +111,7 @@ public sealed class DeckApp : AppDefinition
         DefaultHeight = 820,
         MinWidth = ContentMinWidth + WindowChromeWidth,
         MinHeight = ContentMinHeight + WindowChromeHeight,
-        CanChangeScreen = false,
+        ScreenChange = WindowScreenChange.Restart,
     };
 
     // Borders and title bar of an OS window (the tallest title bar of the Kazo OS themes, 2.35rem).
